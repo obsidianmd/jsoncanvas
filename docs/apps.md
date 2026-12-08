@@ -21,6 +21,7 @@ JSON Canvas is supported by the following apps and tools. If you would like to a
 | [Knovum](https://github.com/madebyzan/knovum)   |         |   ✓    |   ✓    |
 | [Noticky Wall](https://wall.noticky.app/)               |         |   ✓    |   ✓    |
 | [stickies.live](https://stickies.live/)         |         |   ✓    |   ✓    |
+| [Quartz](https://quartz.jzhao.xyz/)             |         |   ✓    |        |
 
 ## Libraries
 

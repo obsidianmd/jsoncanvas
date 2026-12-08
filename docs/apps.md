@@ -19,6 +19,7 @@ JSON Canvas is supported by the following apps and tools. If you would like to a
 | [Scatter](https://scatter.study)                |         |        |   ✓    |
 | [Inkboard](https://github.com/VictorLetirand/inkboard) |         |   ✓    |   ✓    |
 | [Knovum](https://github.com/madebyzan/knovum)   |         |   ✓    |   ✓    |
+| [Noticky Wall](https://wall.noticky.app/)               |         |   ✓    |   ✓    |
 
 ## Tools
 

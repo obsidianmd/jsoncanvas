@@ -13,6 +13,12 @@ JSON Canvas is supported by the following apps and tools. If you would like to a
 | [OrgPad](https://orgpad.info/)                  |         |   ✓    |   ✓    |
 | [Charkoal](https://charkoal.dev/)               |    ✓    |   ✓    |   ✓    |
 | [Ideaflip](https://ideaflip.com/)               |         |   ✓    |   ✓    |
+| [Abyss](https://abyss.md/)                      |    ✓    |   ✓    |   ✓    |
+| [ratslate](https://github.com/azihsoyn/ratslate) |    ✓    |   ✓    |   ✓    |
+| [canvim](https://github.com/pothos-dev/canvim/) |    ✓    |   ✓    |   ✓    |
+| [Scatter](https://scatter.study)                |         |        |   ✓    |
+| [Inkboard](https://github.com/VictorLetirand/inkboard) |         |   ✓    |   ✓    |
+| [Knovum](https://github.com/madebyzan/knovum)   |         |   ✓    |   ✓    |
 | [Noticky Wall](https://wall.noticky.app/)               |         |   ✓    |   ✓    |
 
 ## Tools

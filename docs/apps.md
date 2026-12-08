@@ -14,6 +14,7 @@ JSON Canvas is supported by the following apps and tools. If you would like to a
 | [Charkoal](https://charkoal.dev/)               |    ✓    |   ✓    |   ✓    |
 | [Ideaflip](https://ideaflip.com/)               |         |   ✓    |   ✓    |
 | [Abyss](https://abyss.md/)                      |    ✓    |   ✓    |   ✓    |
+| [ratslate](https://github.com/azihsoyn/ratslate) |    ✓    |   ✓    |   ✓    |
 
 ## Tools
 

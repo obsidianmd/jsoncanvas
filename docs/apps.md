@@ -22,18 +22,6 @@ JSON Canvas is supported by the following apps and tools. If you would like to a
 | [Noticky Wall](https://wall.noticky.app/)               |         |   ✓    |   ✓    |
 | [stickies.live](https://stickies.live/)         |         |   ✓    |   ✓    |
 
-## Tools
-
-To convert from other formats to JSON Canvas:
-
-- [Heptabase to JSON Canvas](https://github.com/link-ding/Heptabase-Export)
-
-To convert from JSON Canvas to other formats:
-
-- [Mermaid](https://alexwiench.github.io/json-canvas-to-mermaid-demo/)
-- [Property Graph Exchange Format](https://www.npmjs.org/package/pgraphs)
-- [PNG and SVG (online viewer)](https://moremoretools.com/json-canvas-viewer/)
-
 ## Libraries
 
 - [Dart library](https://pub.dev/packages/json_canvas/)
@@ -47,3 +35,15 @@ To convert from JSON Canvas to other formats:
 - [Vue library](https://github.com/wujieli0207/vue-json-canvas)
 - [TypeScript viewer library](https://github.com/Hesprs/JSON-Canvas-Viewer)
 - [React sticky notes (shadcn registry)](https://stickies.live/docs)
+
+## Tools
+
+To convert from other formats to JSON Canvas:
+
+- [Heptabase to JSON Canvas](https://github.com/link-ding/Heptabase-Export)
+
+To convert from JSON Canvas to other formats:
+
+- [Mermaid](https://alexwiench.github.io/json-canvas-to-mermaid-demo/)
+- [Property Graph Exchange Format](https://www.npmjs.org/package/pgraphs)
+- [PNG and SVG (online viewer)](https://moremoretools.com/json-canvas-viewer/)

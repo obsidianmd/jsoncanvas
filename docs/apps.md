@@ -35,6 +35,7 @@ JSON Canvas is supported by the following apps and tools. If you would like to a
 - [Vue library](https://github.com/wujieli0207/vue-json-canvas)
 - [TypeScript viewer library](https://github.com/Hesprs/JSON-Canvas-Viewer)
 - [React sticky notes (shadcn registry)](https://stickies.live/docs)
+- [SVG rendering library and CLI (TypeScript)](https://github.com/nextCY/jsoncanvas-to-svg)
 
 ## Tools
 

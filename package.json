@@ -1,0 +1,18 @@
+{
+	"name": "jsoncanvas",
+	"description": "Infinite canvas tools are a way to view and organize information spatially, like a digital whiteboard. Infinite canvases encourage freedom and exploration, and have become a popular interface pattern across many apps.",
+	"scripts": {
+		"generate": "tsx ./src/util/generate.ts ./src/index.ts JsonCanvas",
+		"typecheck": "tsc --noEmit",
+		"test": "tsx --test ./src/index.test.ts"
+	},
+	"license": "MIT",
+	"devDependencies": {
+		"@types/node": "^20.11.27",
+		"ajv": "^8.20.0",
+		"ts-json-schema-generator": "^1.5.0",
+		"tsx": "^4.23.16",
+		"typescript": "^5.4.2"
+	},
+	"type": "module"
+}

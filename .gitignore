@@ -5,3 +5,4 @@ _site
 .obsidian
 vendor
 .DS_Store
+node_modules/

@@ -8,101 +8,295 @@
         "nodes": {
           "type": "array",
           "items": {
-            "$ref": "#/definitions/CanvasNode"
-          }
+            "$ref": "#/definitions/AllNodes"
+          },
+          "description": "Optional array of nodes in ascending order by z-index (first below, last on top)"
         },
         "edges": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/Edge"
-          }
+          },
+          "description": "Optional array of edges connecting nodes"
         }
       },
       "additionalProperties": false,
       "description": "Top-level interface for the JSON Canvas Spec"
     },
-    "CanvasNode": {
+    "AllNodes": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/TextNode"
+        },
+        {
+          "$ref": "#/definitions/FileNode"
+        },
+        {
+          "$ref": "#/definitions/LinkNode"
+        },
+        {
+          "$ref": "#/definitions/GroupNode"
+        }
+      ],
+      "description": "Union type for all node types"
+    },
+    "TextNode": {
       "type": "object",
       "properties": {
         "id": {
-          "type": "string"
+          "type": "string",
+          "description": "Unique identifier for the node within the canvas (uniqueness is enforced by validators outside JSON Schema)",
+          "minLength": 1
         },
         "type": {
           "type": "string",
-          "enum": [
-            "text",
-            "file",
-            "link",
-            "group"
-          ]
+          "const": "text"
         },
         "x": {
-          "type": "number"
+          "type": "integer",
+          "description": "The x position of the node in pixels"
         },
         "y": {
-          "type": "number"
+          "type": "integer",
+          "description": "The y position of the node in pixels"
         },
         "width": {
-          "type": "number"
+          "type": "integer",
+          "description": "The width of the node in pixels",
+          "minimum": 1
         },
         "height": {
-          "type": "number"
+          "type": "integer",
+          "description": "The height of the node in pixels",
+          "minimum": 1
         },
         "color": {
           "$ref": "#/definitions/CanvasColor"
+        },
+        "text": {
+          "type": "string",
+          "description": "Text content with Markdown syntax"
         }
       },
       "required": [
+        "height",
         "id",
+        "text",
         "type",
-        "x",
-        "y",
         "width",
-        "height"
+        "x",
+        "y"
       ],
       "additionalProperties": false,
-      "description": "Base node interface for common attributes"
+      "description": "Extended node interface for TextNode type"
     },
     "CanvasColor": {
       "anyOf": [
         {
-          "type": "string"
+          "$ref": "#/definitions/CanvasPresetColor"
         },
         {
-          "type": "number",
-          "const": 1
-        },
-        {
-          "type": "number",
-          "const": 2
-        },
-        {
-          "type": "number",
-          "const": 3
-        },
-        {
-          "type": "number",
-          "const": 4
-        },
-        {
-          "type": "number",
-          "const": 5
-        },
-        {
-          "type": "number",
-          "const": 6
+          "$ref": "#/definitions/HexColor"
         }
       ],
-      "description": "Type for color, either a string for hex values or a number for preset colors"
+      "description": "Type for color, either a preset color string (\"1\" to \"6\") or a 6-digit hex color string"
+    },
+    "CanvasPresetColor": {
+      "type": "string",
+      "enum": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "description": "Preset color string mapped by applications to their colour scheme:\n- \"1\" red\n- \"2\" orange\n- \"3\" yellow\n- \"4\" green\n- \"5\" cyan\n- \"6\" purple"
+    },
+    "HexColor": {
+      "type": "string",
+      "description": "Hex color string in the form `#RRGGBB`",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "FileNode": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the node within the canvas (uniqueness is enforced by validators outside JSON Schema)",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "file"
+        },
+        "x": {
+          "type": "integer",
+          "description": "The x position of the node in pixels"
+        },
+        "y": {
+          "type": "integer",
+          "description": "The y position of the node in pixels"
+        },
+        "width": {
+          "type": "integer",
+          "description": "The width of the node in pixels",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "description": "The height of the node in pixels",
+          "minimum": 1
+        },
+        "color": {
+          "$ref": "#/definitions/CanvasColor"
+        },
+        "file": {
+          "type": "string",
+          "description": "Path to the file"
+        },
+        "subpath": {
+          "type": "string",
+          "description": "Optional subpath within the file that may link to a heading or block. Always starts with `#`.",
+          "pattern": "^#"
+        }
+      },
+      "required": [
+        "file",
+        "height",
+        "id",
+        "type",
+        "width",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "description": "Extended node interface for FileNode type"
+    },
+    "LinkNode": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the node within the canvas (uniqueness is enforced by validators outside JSON Schema)",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "link"
+        },
+        "x": {
+          "type": "integer",
+          "description": "The x position of the node in pixels"
+        },
+        "y": {
+          "type": "integer",
+          "description": "The y position of the node in pixels"
+        },
+        "width": {
+          "type": "integer",
+          "description": "The width of the node in pixels",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "description": "The height of the node in pixels",
+          "minimum": 1
+        },
+        "color": {
+          "$ref": "#/definitions/CanvasColor"
+        },
+        "url": {
+          "type": "string",
+          "description": "URL the node references"
+        }
+      },
+      "required": [
+        "height",
+        "id",
+        "type",
+        "url",
+        "width",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "description": "Extended node interface for LinkNode type"
+    },
+    "GroupNode": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the node within the canvas (uniqueness is enforced by validators outside JSON Schema)",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "const": "group"
+        },
+        "x": {
+          "type": "integer",
+          "description": "The x position of the node in pixels"
+        },
+        "y": {
+          "type": "integer",
+          "description": "The y position of the node in pixels"
+        },
+        "width": {
+          "type": "integer",
+          "description": "The width of the node in pixels",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "description": "The height of the node in pixels",
+          "minimum": 1
+        },
+        "color": {
+          "$ref": "#/definitions/CanvasColor"
+        },
+        "label": {
+          "type": "string",
+          "description": "Optional text label for the group"
+        },
+        "background": {
+          "type": "string",
+          "description": "Optional path to a background image"
+        },
+        "backgroundStyle": {
+          "type": "string",
+          "enum": [
+            "cover",
+            "ratio",
+            "repeat"
+          ],
+          "description": "Optional rendering style of the background"
+        }
+      },
+      "required": [
+        "height",
+        "id",
+        "type",
+        "width",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "description": "Extended node interface for GroupNode type"
     },
     "Edge": {
       "type": "object",
       "properties": {
         "id": {
-          "type": "string"
+          "type": "string",
+          "description": "Unique identifier for the edge within the canvas (uniqueness is enforced by validators outside JSON Schema)",
+          "minLength": 1
         },
         "fromNode": {
-          "type": "string"
+          "type": "string",
+          "description": "The node `id` where the connection starts (referential integrity is enforced by validators outside JSON Schema)",
+          "minLength": 1
         },
         "fromSide": {
           "type": "string",
@@ -120,10 +314,13 @@
             "none",
             "arrow"
           ],
-          "description": "Optional style of the edge end"
+          "description": "Optional shape of the endpoint at the edge start",
+          "default": "none"
         },
         "toNode": {
-          "type": "string"
+          "type": "string",
+          "description": "The node `id` where the connection ends (referential integrity is enforced by validators outside JSON Schema)",
+          "minLength": 1
         },
         "toSide": {
           "type": "string",
@@ -141,7 +338,8 @@
             "none",
             "arrow"
           ],
-          "description": "Optional style of the edge end"
+          "description": "Optional shape of the endpoint at the edge end",
+          "default": "arrow"
         },
         "color": {
           "$ref": "#/definitions/CanvasColor"

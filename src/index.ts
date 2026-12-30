@@ -2,7 +2,13 @@
  * Top-level interface for the JSON Canvas Spec
  */
 export interface JsonCanvas {
-	nodes?: CanvasNode[];
+	/**
+	 * Optional array of nodes in ascending order by z-index (first below, last on top)
+	 */
+	nodes?: AllNodes[];
+	/**
+	 * Optional array of edges connecting nodes
+	 */
 	edges?: Edge[];
 }
 
@@ -12,11 +18,33 @@ export default JsonCanvas;
  * Base node interface for common attributes
  */
 export interface CanvasNode {
+	/**
+	 * Unique identifier for the node within the canvas (uniqueness is enforced by validators outside JSON Schema)
+	 * @minLength 1
+	 */
 	id: string;
 	type: "text" | "file" | "link" | "group";
+	/**
+	 * The x position of the node in pixels
+	 * @asType integer
+	 */
 	x: number;
+	/**
+	 * The y position of the node in pixels
+	 * @asType integer
+	 */
 	y: number;
+	/**
+	 * The width of the node in pixels
+	 * @asType integer
+	 * @minimum 1
+	 */
 	width: number;
+	/**
+	 * The height of the node in pixels
+	 * @asType integer
+	 * @minimum 1
+	 */
 	height: number;
 	color?: CanvasColor;
 }
@@ -42,7 +70,8 @@ export interface FileNode extends CanvasNode {
 	 */
 	file: string;
 	/**
-	 * Optional subpath within the file
+	 * Optional subpath within the file that may link to a heading or block. Always starts with `#`.
+	 * @pattern ^#
 	 */
 	subpath?: string;
 }
@@ -86,23 +115,37 @@ export type AllNodes = TextNode | FileNode | LinkNode | GroupNode;
  * Edge interface for connections between nodes
  */
 export interface Edge {
+	/**
+	 * Unique identifier for the edge within the canvas (uniqueness is enforced by validators outside JSON Schema)
+	 * @minLength 1
+	 */
 	id: string;
+	/**
+	 * The node `id` where the connection starts (referential integrity is enforced by validators outside JSON Schema)
+	 * @minLength 1
+	 */
 	fromNode: string;
 	/**
 	 * Optional side of the node where the edge starts
 	 */
 	fromSide?: "top" | "right" | "bottom" | "left";
 	/**
-	 * Optional style of the edge end
+	 * Optional shape of the endpoint at the edge start
+	 * @default "none"
 	 */
 	fromEnd?: "none" | "arrow";
+	/**
+	 * The node `id` where the connection ends (referential integrity is enforced by validators outside JSON Schema)
+	 * @minLength 1
+	 */
 	toNode: string;
 	/**
 	 * Optional side of the node where the edge ends
 	 */
 	toSide?: "top" | "right" | "bottom" | "left";
 	/**
-	 * Optional style of the edge end
+	 * Optional shape of the endpoint at the edge end
+	 * @default "arrow"
 	 */
 	toEnd?: "none" | "arrow";
 	color?: CanvasColor;
@@ -113,6 +156,23 @@ export interface Edge {
 }
 
 /**
- * Type for color, either a string for hex values or a number for preset colors
+ * Preset color string mapped by applications to their colour scheme:
+ * - "1" red
+ * - "2" orange
+ * - "3" yellow
+ * - "4" green
+ * - "5" cyan
+ * - "6" purple
  */
-export type CanvasColor = string | 1 | 2 | 3 | 4 | 5 | 6;
+export type CanvasPresetColor = "1" | "2" | "3" | "4" | "5" | "6";
+
+/**
+ * Hex color string in the form `#RRGGBB`
+ * @pattern ^#[0-9a-fA-F]{6}$
+ */
+export type HexColor = `#${string}`;
+
+/**
+ * Type for color, either a preset color string ("1" to "6") or a 6-digit hex color string
+ */
+export type CanvasColor = CanvasPresetColor | HexColor;
